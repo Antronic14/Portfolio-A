@@ -46,7 +46,7 @@ export default function AboutSection() {
           <div className="grid grid-cols-2 gap-4">
             <StatCard 
               icon={GraduationCap} 
-              value="8.3/10" 
+              value="8.2/10" 
               label="CGPA" 
               delay={0.1}
             />

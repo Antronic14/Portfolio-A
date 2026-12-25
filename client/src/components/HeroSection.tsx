@@ -74,7 +74,7 @@ export default function HeroSection() {
             <Button
               size="lg"
               variant="outline"
-              onClick={() => window.open('/attached_assets/ANTRONIC-A_1760270283060.pdf', '_blank')}
+              onClick={() => window.open('/attached_assets/ANTRONIC - A.pdf', '_blank')}
               data-testid="button-download-resume"
               className="backdrop-blur-sm border-chart-1 text-chart-1 hover:bg-chart-1/10"
             >
