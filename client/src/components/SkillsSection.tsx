@@ -8,8 +8,6 @@ import {
   Zap,
   Heart,
   Terminal,
-  Cloud,
-  Network,
 } from "lucide-react";
 import SkillBadge from "./SkillBadge";
 
@@ -20,7 +18,6 @@ const skillCategories = [
     skills: [
       "Java",
       "JavaScript ES6+",
-      "SQL",
     ],
   },
   {
@@ -31,10 +28,7 @@ const skillCategories = [
       "CSS3",
       "React.js",
       "React Hooks",
-      "Tailwind CSS",
       "Responsive Design",
-      "Vite",
-      "TanStack Query",
     ],
   },
   {
@@ -43,11 +37,9 @@ const skillCategories = [
     skills: [
       "Node.js",
       "Express.js",
-      "Python Flask",
       "RESTful APIs",
       "JWT Authentication",
       "Mongoose ODM",
-      "Prisma ORM",
     ],
   },
   {
@@ -55,39 +47,8 @@ const skillCategories = [
     icon: Database,
     skills: [
       "MongoDB",
-      "PostgreSQL",
-      "Redis",
-      "SQLite",
       "Database Design",
       "Data Modeling",
-      "ACID Transactions",
-    ],
-  },
-  {
-    title: "Distributed Systems",
-    icon: Network,
-    skills: [
-      "BullMQ",
-      "Socket.io",
-      "Background Workers",
-      "Message Queues",
-      "Webhooks",
-      "Idempotency",
-      "Rate Limiting",
-      "Concurrency Control",
-    ],
-  },
-  {
-    title: "DevOps & Deployment",
-    icon: Cloud,
-    skills: [
-      "Docker",
-      "Docker Compose",
-      "GitHub Actions",
-      "CI/CD",
-      "Netlify",
-      "Vercel",
-      "Render",
     ],
   },
   {
@@ -100,22 +61,23 @@ const skillCategories = [
       "Postman",
       "NPM",
       "Version Control",
+      "Docker",
+      "CI/CD",
+      "GitHub Actions",
+      "Netlify",
     ],
   },
   {
     title: "Development Practices",
     icon: Zap,
     skills: [
-      "Data Structures & Algorithms",
-      "Object-Oriented Programming",
+      "Data Structures & Algorithms (DSA)",
+      "Object-Oriented Programming (OOP)",
       "MERN Stack",
-      "API Integration",
       "Agile",
       "Scrum",
-      "Jest",
-      "Vitest",
-      "Integration Testing",
-      "Secure Coding",
+      "API Integration",
+      "Testing",
     ],
   },
   {
@@ -138,8 +100,6 @@ export default function SkillsSection() {
       className="py-16 md:py-24 lg:py-32 bg-card/20"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-
-        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -150,14 +110,8 @@ export default function SkillsSection() {
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-chart-1 to-chart-2 bg-clip-text text-transparent">
             Skills & Technologies
           </h2>
-
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Technologies and development practices I use to build
-            scalable, secure, and reliable full-stack applications.
-          </p>
         </motion.div>
 
-        {/* Skill Categories */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {skillCategories.map((category, categoryIndex) => (
             <motion.div
@@ -169,12 +123,15 @@ export default function SkillsSection() {
                 delay: categoryIndex * 0.1,
               }}
               viewport={{ once: true }}
-              className="p-6 rounded-2xl backdrop-blur-md bg-card/30 border border-chart-1/20 transition-colors duration-300 hover:border-chart-1/50"
+              className={`p-6 rounded-2xl backdrop-blur-md bg-card/30 border border-chart-1/20 ${
+                category.title === "Soft Skills"
+                  ? "md:col-span-2 lg:col-span-3"
+                  : ""
+              }`}
               data-testid={`card-skill-category-${category.title
                 .toLowerCase()
                 .replace(/\s+/g, "-")}`}
             >
-              {/* Category Heading */}
               <div className="flex items-center gap-3 mb-6">
                 <category.icon className="h-6 w-6 text-chart-1 flex-shrink-0" />
 
@@ -183,7 +140,6 @@ export default function SkillsSection() {
                 </h3>
               </div>
 
-              {/* Skill Badges */}
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, skillIndex) => (
                   <SkillBadge
