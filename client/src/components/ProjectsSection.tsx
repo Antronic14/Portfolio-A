@@ -22,14 +22,78 @@ import {
   Map,
   Database,
   Layers,
+  Wallet,
+  ArrowLeftRight,
+  Lock,
+  Workflow,
+  CreditCard,
+  FileCheck,
+  HeartPulse,
+  CalendarDays,
+  LineChart,
+  UserCheck,
+  ClipboardList,
 } from "lucide-react";
 
 const projects = [
+  // PayLedger
+  {
+    id: "payledger",
+    title:
+      "PayLedger – Multi-Party Escrow & Double-Entry Settlement Engine",
+    description:
+      "Engineered a full-stack financial transaction platform that manages multi-party escrow, double-entry accounting, automated settlements, and reliable payment workflows with transactional consistency and concurrency control.",
+    image: "/attached_assets/payledger.png",
+    github: "https://github.com/Antronic14/PayLedger",
+    live: "",
+    features: [
+      {
+        icon: Wallet,
+        text: "Multi-party escrow and automated payment settlements",
+      },
+      {
+        icon: ArrowLeftRight,
+        text: "ACID-compliant double-entry ledger transactions",
+      },
+      {
+        icon: Lock,
+        text: "Redis-based idempotency and duplicate transaction prevention",
+      },
+      {
+        icon: Workflow,
+        text: "BullMQ-powered payout and reconciliation workers",
+      },
+      {
+        icon: CreditCard,
+        text: "Simulated payment provider with HMAC-secured webhooks",
+      },
+      {
+        icon: FileCheck,
+        text: "Transaction audit trails and concurrency testing sandbox",
+      },
+    ],
+    techStack: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Redis",
+      "BullMQ",
+      "TypeScript",
+      "Tailwind CSS",
+      "Zod",
+      "TanStack Query",
+      "Recharts",
+    ],
+  },
+
+  // SentinelOps
   {
     id: "sentinelops",
-    title: "SentinelOps – Distributed API Uptime & Incident Response Platform",
+    title:
+      "SentinelOps – Distributed API Uptime & Incident Response Platform",
     description:
-      "Developed a full-stack monitoring platform designed to track API availability, monitor service performance, detect failures, and streamline incident response through a centralized dashboard.",
+      "Developed a distributed full-stack monitoring platform designed to track API availability, monitor service performance, detect failures, and streamline incident response through a real-time centralized dashboard.",
     image: "/attached_assets/sentinelops.png",
     github: "https://github.com/Antronic14/-SentinelOps",
     live: "",
@@ -40,11 +104,11 @@ const projects = [
       },
       {
         icon: Bell,
-        text: "Incident detection and alert management",
+        text: "Real-time incident detection and alert management",
       },
       {
         icon: Server,
-        text: "Distributed service monitoring architecture",
+        text: "Distributed monitoring with Redis and BullMQ workers",
       },
       {
         icon: Clock,
@@ -52,11 +116,11 @@ const projects = [
       },
       {
         icon: BarChart,
-        text: "Centralized monitoring and analytics dashboard",
+        text: "Real-time monitoring dashboard using Socket.io",
       },
       {
         icon: Shield,
-        text: "Incident management and service reliability tracking",
+        text: "SSRF protection, rate limiting, and secure API architecture",
       },
     ],
     techStack: [
@@ -64,11 +128,67 @@ const projects = [
       "Node.js",
       "Express.js",
       "MongoDB",
+      "Redis",
+      "BullMQ",
+      "Socket.io",
+      "Docker",
+      "GitHub Actions",
     ],
   },
+
+  // Sweety
+  {
+    id: "sweety",
+    title: "Sweety – Blood Glucose Tracker",
+    description:
+      "Developed a full-stack health tracking application that enables users to securely record blood glucose readings, monitor daily and monthly trends, and manage historical health data through an intuitive and responsive interface.",
+    image: "/attached_assets/sweety.png",
+    github: "https://github.com/Antronic14/sweety-glucose-tracker",
+    live: "",
+    features: [
+      {
+        icon: HeartPulse,
+        text: "Blood glucose tracking with up to four readings per day",
+      },
+      {
+        icon: UserCheck,
+        text: "Secure user registration and authentication",
+      },
+      {
+        icon: CalendarDays,
+        text: "Daily and monthly glucose monitoring reports",
+      },
+      {
+        icon: LineChart,
+        text: "Historical glucose trends and data visualization",
+      },
+      {
+        icon: Database,
+        text: "PostgreSQL database with Prisma ORM and data constraints",
+      },
+      {
+        icon: ClipboardList,
+        text: "Automated frontend and backend integration testing",
+      },
+    ],
+    techStack: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Tailwind CSS",
+      "Vitest",
+      "Jest",
+      "Docker",
+    ],
+  },
+
+  // Glacier Gauge
   {
     id: "glacier-gauge",
-    title: "Glacier Gauge – Satellite-Based Glacier Monitoring & GLOF Warning System",
+    title:
+      "Glacier Gauge – Satellite-Based Glacier Monitoring & GLOF Warning System",
     description:
       "Developed a geospatial monitoring platform that analyzes Sentinel-2 satellite imagery to identify glacier changes, monitor glacial lakes, and support evidence-based assessment of Glacial Lake Outburst Flood risks.",
     image: "/attached_assets/glacier-gauge.png",
@@ -111,6 +231,8 @@ const projects = [
       "OpenStreetMap",
     ],
   },
+
+  // Exam Seating Arrangement
   {
     id: "exam-seating",
     title: "Exam Seating Arrangement Web Application",
@@ -163,6 +285,7 @@ export default function ProjectsSection() {
       className="py-16 md:py-24 lg:py-32 bg-card/20"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8">
+
         {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -177,8 +300,8 @@ export default function ProjectsSection() {
 
           <p className="text-muted-foreground max-w-2xl mx-auto">
             A collection of projects showcasing my experience in
-            full-stack development, scalable systems, and
-            data-driven applications.
+            full-stack development, scalable distributed systems,
+            financial technology, and data-driven applications.
           </p>
         </motion.div>
 
@@ -200,6 +323,7 @@ export default function ProjectsSection() {
                 data-testid={`card-project-${project.id}`}
               >
                 <div className="grid lg:grid-cols-5 gap-4 lg:gap-8">
+
                   {/* Project Image */}
                   <div
                     className={`lg:col-span-2 bg-gradient-to-br from-chart-1/20 to-chart-2/20 flex items-center justify-center p-6 md:p-8 ${
@@ -208,7 +332,7 @@ export default function ProjectsSection() {
                   >
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} cover image`}
                       loading="lazy"
                       className="w-full aspect-video object-cover rounded-lg border border-chart-1/30 shadow-lg"
                     />
@@ -216,6 +340,8 @@ export default function ProjectsSection() {
 
                   {/* Project Details */}
                   <div className="lg:col-span-3 p-6 md:p-8">
+
+                    {/* Project Title */}
                     <h3
                       className="text-2xl md:text-3xl font-bold mb-4"
                       data-testid={`text-project-title-${project.id}`}
@@ -223,7 +349,11 @@ export default function ProjectsSection() {
                       {project.title}
                     </h3>
 
-                    <p className="text-muted-foreground mb-6 leading-relaxed">
+                    {/* Project Description */}
+                    <p
+                      className="text-muted-foreground mb-6 leading-relaxed"
+                      data-testid={`text-project-description-${project.id}`}
+                    >
                       {project.description}
                     </p>
 
@@ -233,6 +363,7 @@ export default function ProjectsSection() {
                         <div
                           key={featureIndex}
                           className="flex gap-2 items-start"
+                          data-testid={`text-feature-${project.id}-${featureIndex}`}
                         >
                           <feature.icon className="h-5 w-5 text-chart-1 flex-shrink-0 mt-0.5" />
 
@@ -250,6 +381,9 @@ export default function ProjectsSection() {
                           key={tech}
                           variant="outline"
                           className="border-chart-2/50 text-chart-2 bg-chart-2/10"
+                          data-testid={`badge-tech-${project.id}-${tech
+                            .toLowerCase()
+                            .replace(/\s+/g, "-")}`}
                         >
                           {tech}
                         </Badge>
@@ -258,11 +392,14 @@ export default function ProjectsSection() {
 
                     {/* Project Links */}
                     <div className="flex flex-wrap gap-4">
+
+                      {/* GitHub Button */}
                       {project.github && (
                         <Button
                           asChild
                           variant="default"
                           className="bg-chart-1 hover:bg-chart-1/90 text-background"
+                          data-testid={`button-github-${project.id}`}
                         >
                           <a
                             href={project.github}
@@ -275,11 +412,13 @@ export default function ProjectsSection() {
                         </Button>
                       )}
 
+                      {/* Live Demo Button */}
                       {project.live && (
                         <Button
                           asChild
                           variant="outline"
                           className="border-chart-1/50 hover:bg-chart-1/10"
+                          data-testid={`button-live-${project.id}`}
                         >
                           <a
                             href={project.live}
@@ -291,6 +430,7 @@ export default function ProjectsSection() {
                           </a>
                         </Button>
                       )}
+
                     </div>
                   </div>
                 </div>
