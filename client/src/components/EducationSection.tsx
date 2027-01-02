@@ -40,7 +40,7 @@ export default function EducationSection() {
                   <span className="font-medium text-foreground">Duration:</span> 2023 – 2027 
                 </p>
                 <p className="text-muted-foreground">
-                  <span className="font-medium text-foreground">CGPA:</span> <span className="text-chart-1 font-bold">8.3/10</span>
+                  <span className="font-medium text-foreground">CGPA:</span> <span className="text-chart-1 font-bold">8.2/10</span>
                 </p>
               </div>
             </Card>
